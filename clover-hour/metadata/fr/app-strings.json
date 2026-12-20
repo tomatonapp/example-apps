@@ -1,0 +1,59 @@
+{
+	"stage": {
+		"label": "La prairie",
+		"after": "La prairie. {caption}"
+	},
+	"flowers": [
+		"fleur du nord-ouest",
+		"fleur du nord",
+		"fleur du nord-est",
+		"fleur de l'ouest",
+		"fleur du milieu",
+		"fleur de l'est",
+		"fleur du sud-ouest",
+		"fleur du sud",
+		"fleur du sud-est"
+	],
+	"caption": {
+		"start": "Neuf fleurs s'ouvrent et se ferment selon un calendrier que chacun peut lire. À chaque scène, chaque abeille choisit une fleur où voler.",
+		"afterScenes": "Après la scène {scene} sur {count}.",
+		"standing": "{actor} : {nectar}",
+		"flight": "Les abeilles s'envolent.",
+		"flightTo": "{actor} vole vers la {flower}.",
+		"flightStays": "{actor} reste sur la {flower}.",
+		"flightTooFar": "{actor} vise la {flower}, mais elle est trop loin : l'abeille reste sur place.",
+		"share": "Le nectar est partagé.",
+		"gained": "{actor} reçoit {gain}.",
+		"gainedNothing": "Aucune abeille ne trouve de nectar.",
+		"grew": "{count} fleurs s'épanouissent en plus grand.",
+		"growOne": "Une fleur s'épanouit en plus grand.",
+		"solo": "{actor} rapporte {high} de nectar.",
+		"most": "{actor} rapporte le plus de nectar, {high} contre {low} !",
+		"draw": "Égalité entre {actors} : {high} de nectar chacun."
+	},
+	"panel": {
+		"scene": "Scène {scene} sur {count}",
+		"nectar": "Nectar rapporté",
+		"result": "Résultat",
+		"you": "Vous",
+		"inTheAudience": "Vous êtes parmi les spectateurs",
+		"legend": "Les fleurs ouvertes donnent du nectar. Chaque point montre une scène à venir : plein quand la fleur est ouverte. Une fleur visitée est pollinisée et s'épanouit plus grande après la scène suivante.",
+		"open": "ouverte",
+		"closed": "fermée",
+		"size": "taille {size}"
+	},
+	"actors": {
+		"unnamed": "Acteur {number}",
+		"numbered": "{name} ({number})",
+		"nobody": "personne"
+	},
+	"ux": {
+		"ask": "Choisissez la fleur où votre abeille va voler.",
+		"sending": "Envoi…",
+		"chosen": "Vous avez choisi la {flower}. Choisissez-en une autre pour changer.",
+		"waiting": "En attente de {actors}…",
+		"flower": "Voler vers la {flower} : {state}, {size}",
+		"stay": "Rester sur la {flower} : {state}, {size}",
+		"tooFar": "La {flower} est trop loin pour votre abeille"
+	}
+}

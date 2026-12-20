@@ -145,7 +145,7 @@ body {
 	overflow-y: auto;
 }
 
-/* On a narrow page the two cards side by side, so that there is less to scroll, and the result and the audience's line across both. */
+/* On a narrow page the two cards side by side, so that there is less to scroll, and the result and the audience's line across both; a card's name, score and tallies wrap where a locale's words are too long for it. */
 @media (max-width: 640px) {
 	.panel {
 		display: grid;
@@ -159,6 +159,7 @@ body {
 	}
 
 	.actor-name,
+	.actor-score,
 	.tally-label {
 		flex-wrap: wrap;
 		column-gap: 6px;

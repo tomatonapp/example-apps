@@ -1,0 +1,59 @@
+{
+	"stage": {
+		"label": "The meadow",
+		"after": "The meadow. {caption}"
+	},
+	"flowers": [
+		"north-west flower",
+		"north flower",
+		"north-east flower",
+		"west flower",
+		"middle flower",
+		"east flower",
+		"south-west flower",
+		"south flower",
+		"south-east flower"
+	],
+	"caption": {
+		"start": "Nine flowers open and close on a schedule anyone can read. Each scene every bee picks a flower to fly to.",
+		"afterScenes": "After {scene} of {count} scenes.",
+		"standing": "{actor}: {nectar}",
+		"flight": "The bees take off.",
+		"flightTo": "{actor} flies to the {flower}.",
+		"flightStays": "{actor} stays on the {flower}.",
+		"flightTooFar": "{actor} aims at the {flower}, but it is too far, and stays put.",
+		"share": "The nectar is shared.",
+		"gained": "{actor} gets {gain}.",
+		"gainedNothing": "No bee finds nectar.",
+		"grew": "{count} flowers bloom bigger.",
+		"growOne": "One flower blooms bigger.",
+		"solo": "{actor} carries home {high} nectar.",
+		"most": "{actor} carried home the most nectar, {high} to {low}!",
+		"draw": "A draw between {actors}, {high} nectar each."
+	},
+	"panel": {
+		"scene": "Scene {scene} of {count}",
+		"nectar": "Nectar carried",
+		"result": "Result",
+		"you": "You",
+		"inTheAudience": "In the audience",
+		"legend": "Open flowers give nectar. A dot shows each coming scene: filled when the flower is open. A flower a bee visits is pollinated and blooms bigger after the next scene.",
+		"open": "open",
+		"closed": "closed",
+		"size": "size {size}"
+	},
+	"actors": {
+		"unnamed": "Actor {number}",
+		"numbered": "{name} ({number})",
+		"nobody": "nobody"
+	},
+	"ux": {
+		"ask": "Pick a flower for your bee to fly to.",
+		"sending": "Sending…",
+		"chosen": "You picked the {flower}. Pick another to change it.",
+		"waiting": "Waiting for {actors}…",
+		"flower": "Fly to the {flower}: {state}, {size}",
+		"stay": "Stay on the {flower}: {state}, {size}",
+		"tooFar": "The {flower} is too far for your bee"
+	}
+}

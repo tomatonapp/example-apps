@@ -1,0 +1,59 @@
+{
+	"stage": {
+		"label": "花の草原",
+		"after": "花の草原。{caption}"
+	},
+	"flowers": [
+		"北西の花",
+		"北の花",
+		"北東の花",
+		"西の花",
+		"真ん中の花",
+		"東の花",
+		"南西の花",
+		"南の花",
+		"南東の花"
+	],
+	"caption": {
+		"start": "9つの花が、だれにでも読めるじゅんばんで開いたり閉じたりします。シーンごとに、どのハチも飛んでいく花を1つえらびます。",
+		"afterScenes": "{count}シーン中、{scene}シーンがおわりました。",
+		"standing": "{actor}: {nectar}",
+		"flight": "ハチたちが飛び立ちます。",
+		"flightTo": "{actor}は{flower}へ飛びます。",
+		"flightStays": "{actor}は{flower}にとどまります。",
+		"flightTooFar": "{actor}は{flower}をめざしますが、遠すぎてその場にとどまります。",
+		"share": "みつを分けあいます。",
+		"gained": "{actor}はみつを{gain}もらいます。",
+		"gainedNothing": "どのハチもみつを見つけられません。",
+		"grew": "{count}つの花が、ひとまわり大きく咲きます。",
+		"growOne": "1つの花が、ひとまわり大きく咲きます。",
+		"solo": "{actor}は、みつを{high}持ち帰りました。",
+		"most": "{actor}がいちばん多く、{high}対{low}でみつを持ち帰りました！",
+		"draw": "{actors}が同点で、みつは{high}ずつです。"
+	},
+	"panel": {
+		"scene": "{count}シーン中の{scene}シーン目",
+		"nectar": "持っているみつ",
+		"result": "けっか",
+		"you": "あなた",
+		"inTheAudience": "観客席にいます",
+		"legend": "開いている花はみつをくれます。花の下の点は、これからのシーンです。花が開くシーンは黄色い点になります。ハチが行った花は花粉がついて、次のシーンのあとにひとまわり大きく咲きます。",
+		"open": "開いている",
+		"closed": "閉じている",
+		"size": "大きさ{size}"
+	},
+	"actors": {
+		"unnamed": "アクター{number}",
+		"numbered": "{name}（{number}）",
+		"nobody": "だれもいません"
+	},
+	"ux": {
+		"ask": "ハチが飛んでいく花をえらんでください。",
+		"sending": "送っています…",
+		"chosen": "{flower}をえらびました。変えるときは、ほかの花をえらんでください。",
+		"waiting": "{actors}を待っています…",
+		"flower": "{flower}へ飛ぶ：{state}、{size}",
+		"stay": "{flower}にとどまる：{state}、{size}",
+		"tooFar": "{flower}は、あなたのハチには遠すぎます"
+	}
+}

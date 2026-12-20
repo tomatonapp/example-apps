@@ -1,0 +1,9 @@
+{
+	"app": "Kleestunde",
+	"agents": [
+		"Drohne",
+		"Sammlerin",
+		"Planerin",
+		"Orakel"
+	]
+}

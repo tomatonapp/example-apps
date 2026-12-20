@@ -1,0 +1,73 @@
+/* What asks the person for a flight: a line, and nine buttons laid out as the meadow is. */
+.choices {
+	background: #fff;
+	border: 2px solid var(--line);
+	border-radius: 12px;
+	padding: 8px 10px;
+}
+
+.choices[data-sending='true'] {
+	opacity: 0.7;
+}
+
+.choices-ask {
+	margin: 0 0 6px;
+	font-weight: 700;
+}
+
+.choices-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 6px;
+}
+
+.choice-flower {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	align-items: center;
+	justify-content: center;
+	min-height: 48px;
+	padding: 6px 4px;
+	border: 2px solid var(--line);
+	border-radius: 10px;
+	background: #f8fdf0;
+	color: var(--ink);
+	font: inherit;
+	font-size: 0.85em;
+	cursor: pointer;
+	text-align: center;
+}
+
+.choice-flower[data-open='true'] {
+	background: #fff6c8;
+}
+
+.choice-flower[data-offered='false'] {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+
+.choice-flower[data-here='true'] {
+	box-shadow: inset 0 0 0 2px #e0a100;
+}
+
+.choice-flower[data-chosen='true'] {
+	border-color: #1d6b1d;
+	background: #d9f4c8;
+}
+
+.choice-flower[data-pointed='true'],
+.choice-flower:focus-visible {
+	outline: 3px solid #2a6f2a;
+	outline-offset: 1px;
+}
+
+.choice-name {
+	font-weight: 700;
+}
+
+.choice-state {
+	font-size: 0.85em;
+	color: #4a5c3e;
+}

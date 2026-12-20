@@ -1,0 +1,59 @@
+{
+	"stage": {
+		"label": "Padang bunga",
+		"after": "Padang bunga. {caption}"
+	},
+	"flowers": [
+		"bunga barat laut",
+		"bunga utara",
+		"bunga timur laut",
+		"bunga barat",
+		"bunga tengah",
+		"bunga timur",
+		"bunga barat daya",
+		"bunga selatan",
+		"bunga tenggara"
+	],
+	"caption": {
+		"start": "Sembilan bunga membuka dan menutup menurut jadwal yang bisa dibaca siapa saja. Setiap adegan, setiap lebah memilih satu bunga untuk didatangi.",
+		"afterScenes": "Setelah {scene} dari {count} adegan.",
+		"standing": "{actor}: {nectar}",
+		"flight": "Para lebah terbang.",
+		"flightTo": "{actor} terbang ke {flower}.",
+		"flightStays": "{actor} tetap di {flower}.",
+		"flightTooFar": "{actor} mengincar {flower}, tetapi terlalu jauh, jadi lebahnya tetap di tempat.",
+		"share": "Nektar dibagi.",
+		"gained": "{actor} mendapat {gain}.",
+		"gainedNothing": "Tidak ada lebah yang menemukan nektar.",
+		"grew": "{count} bunga mekar lebih besar.",
+		"growOne": "Satu bunga mekar lebih besar.",
+		"solo": "{actor} membawa pulang {high} nektar.",
+		"most": "{actor} membawa pulang nektar terbanyak, {high} banding {low}!",
+		"draw": "Seri antara {actors}: masing-masing {high} nektar."
+	},
+	"panel": {
+		"scene": "Adegan {scene} dari {count}",
+		"nectar": "Nektar yang dibawa",
+		"result": "Hasil",
+		"you": "Kamu",
+		"inTheAudience": "Kamu di antara penonton",
+		"legend": "Bunga yang terbuka memberi nektar. Setiap titik menunjukkan adegan yang akan datang: terisi jika bunga terbuka. Bunga yang dikunjungi diserbuki dan mekar lebih besar setelah adegan berikutnya.",
+		"open": "terbuka",
+		"closed": "tertutup",
+		"size": "ukuran {size}"
+	},
+	"actors": {
+		"unnamed": "Aktor {number}",
+		"numbered": "{name} ({number})",
+		"nobody": "tidak ada"
+	},
+	"ux": {
+		"ask": "Pilih bunga untuk didatangi lebahmu.",
+		"sending": "Mengirim…",
+		"chosen": "Kamu memilih {flower}. Pilih yang lain untuk mengganti.",
+		"waiting": "Menunggu {actors}…",
+		"flower": "Terbang ke {flower}: {state}, {size}",
+		"stay": "Tetap di {flower}: {state}, {size}",
+		"tooFar": "{flower} terlalu jauh untuk lebahmu"
+	}
+}

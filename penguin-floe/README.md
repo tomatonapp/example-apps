@@ -12,16 +12,16 @@ A line whose first cell is taken is a fault: the penguin falls into the sea and 
 
 At the end, each actor scores the fish under their own penguins, less their faults. The second actor starts with one fish.
 
-It is a tomaton in the tomaton format (`@tomatonapp/tomaton`), run among its agents and with people in the browser on this computer (`npm run tomaton-apps:run -- penguin-floe`). Its rules, as the audience reads them, are in `metadata/en/description.md`, and in Japanese in `metadata/ja/description.md`.
+It is a tomaton in the tomaton format (`@tomatonapp/tomaton`), run among its agents and with people in the browser on this computer (`npm run tomaton-apps:run -- penguin-floe`). Its rules, as the audience reads them, are in `metadata/en/description.md`, and in Japanese, French, German and Indonesian in `metadata/ja/`, `metadata/fr/`, `metadata/de/` and `metadata/id/`.
 
 ## What is in this folder
 
 ```
-manifest.json               the version of the app's form, its 4 agents, its locales (en-US and en-GB to en, ja-JP to ja) and the default locale directory (en)
+manifest.json               the version of the app's form, its 4 agents, its locales (en-US and en-GB to en, ja-JP to ja, fr-FR to fr, de-DE to de, id-ID to id) and the default locale directory (en)
 schema/tomaton.json            the tomaton
 schema/agents/<n>.json      its agents by number: 0 Waddle (the default agent), 1 Gulp, 2 Guard, 3 Emperor
 schema-src/                 the TypeScript that writes them (board.ts, helpers.ts, rules.ts, tomaton.ts, agent.ts, agents/, write.ts) and mirror.ts, the rules in TypeScript
-metadata/en/, metadata/ja/  display-strings.json (the title and each agent's name), app-strings.json (every word the frame shows) and description.md, in English and Japanese
+metadata/<locale dir>/      display-strings.json (the title and each agent's name), app-strings.json (every word the frame shows) and description.md, in en, ja, fr, de and id
 metadata/images/            the pictures the description shows, drawn in metadata-src/images/
 metadata/app-icon.png       the app's icon, and metadata/agent-icons/<n>.png each agent's, pictures of metadata-src/
 metadata-src/               the drawings (SVG) and write.ts, which has Chrome take a picture of each
@@ -105,7 +105,7 @@ The panel shows:
 - whose slide is next;
 - the result.
 
-Its words are the app strings of the person's locale, in English or Japanese.
+Its words are the app strings of the person's locale, in English, Japanese, French, German or Indonesian.
 
 The UX asks while the person is active. Under the stage is a map of the floe, with an arrow at each end of every line. The arrows of the lanes the rules allow are lit, from `mirror.ts` by the info, and arrows over the water of the stage do the same; either can be clicked.
 
@@ -122,7 +122,7 @@ There a finger that swipes up or down over the floe scrolls the frame, and one t
 
 ## The app
 
-`npm run tomaton-apps:build -- penguin-floe` writes the app to `dist/`, checked with `readApp` of `@tomatonapp/tomaton-app`, with two locale directories, `en` and `ja`.
+`npm run tomaton-apps:build -- penguin-floe` writes the app to `dist/`, checked with `readApp` of `@tomatonapp/tomaton-app`, with five locale directories, `en`, `ja`, `fr`, `de` and `id`.
 
 ## Commands
 

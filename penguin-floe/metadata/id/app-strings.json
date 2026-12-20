@@ -1,0 +1,43 @@
+{
+	"stage": {
+		"label": "Lempeng es",
+		"after": "Lempeng es. {caption}",
+		"orbit": "Seret untuk melihat sekeliling lempeng es, gulir untuk mendekat."
+	},
+	"sides": ["utara", "timur", "selatan", "barat"],
+	"caption": {
+		"start": "Dua koloni meluncur ke lempeng es untuk mencari ikan, masing-masing delapan penguin.",
+		"shot": "{actor} meluncurkan penguin dari sisi {side}, lajur {line}.",
+		"fault": "{actor} meluncurkan penguin dari sisi {side}, lajur {line}, tetapi jalannya terhalang: penguin jatuh ke laut, −1 poin.",
+		"bumpedOne": "Penguin itu mendorong satu penguin lebih jauh.",
+		"bumped": "Penguin itu mendorong {count} penguin lebih jauh.",
+		"fish": "Ikan di bawah penguin yang berhenti: {fish}.",
+		"score": "{one} {oneScore} – {otherScore} {other}",
+		"wins": "{actor} mendapat skor tertinggi, {high} banding {low}!",
+		"draw": "Skor sama, masing-masing {score}."
+	},
+	"panel": {
+		"score": "Skor",
+		"penguins": "Sisa penguin",
+		"penguinsOf": "{left} dari {count}",
+		"faults": "Pelanggaran",
+		"headStart": "Meluncur kedua. Ikan di awal: {fish}.",
+		"next": "Meluncur berikutnya",
+		"result": "Hasil",
+		"inTheAudience": "Sebagai penonton",
+		"you": "Anda"
+	},
+	"actors": {
+		"unnamed": "Aktor {number}",
+		"numbered": "{name} ({number})",
+		"nobody": "tidak ada",
+		"and": "{one} dan {other}"
+	},
+	"ux": {
+		"ask": "Pilih panah yang menyala untuk meluncurkan penguin dari sisi itu.",
+		"sending": "Penguin meluncur…",
+		"lane": "Luncurkan dari sisi {side}, lajur {line}",
+		"closed": "Dari sisi {side}, lajur {line}: terhalang",
+		"preview": "Penguin berhenti di baris {row}, kolom {column}. Ikan: Anda {mine}, aktor lain {theirs}."
+	}
+}

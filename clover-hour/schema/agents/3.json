@@ -1,0 +1,604 @@
+{
+	"schemaVersion": 1,
+	"mainFunction": {
+		"contextSchema": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": [
+				"near",
+				"options",
+				"nectar0",
+				"nectar1",
+				"nectar2",
+				"flights0",
+				"flights1",
+				"flights2",
+				"after1",
+				"after2",
+				"after3",
+				"crowd1",
+				"crowd2",
+				"crowd3",
+				"share0",
+				"share1",
+				"share2",
+				"share2Pollinated",
+				"bestShare2",
+				"values",
+				"picks",
+				"code",
+				"action"
+			],
+			"properties": {
+				"near": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "array",
+						"maxItems": 9,
+						"items": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 1
+						}
+					}
+				},
+				"options": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "integer",
+						"minimum": -100000000,
+						"maximum": 100000000
+					}
+				},
+				"nectar0": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "integer",
+						"minimum": -100000000,
+						"maximum": 100000000
+					}
+				},
+				"nectar1": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "integer",
+						"minimum": -100000000,
+						"maximum": 100000000
+					}
+				},
+				"nectar2": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "integer",
+						"minimum": -100000000,
+						"maximum": 100000000
+					}
+				},
+				"flights0": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "array",
+						"maxItems": 9,
+						"items": {
+							"type": "integer",
+							"minimum": -100000000,
+							"maximum": 100000000
+						}
+					}
+				},
+				"flights1": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "array",
+						"maxItems": 9,
+						"items": {
+							"type": "integer",
+							"minimum": -100000000,
+							"maximum": 100000000
+						}
+					}
+				},
+				"flights2": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "array",
+						"maxItems": 9,
+						"items": {
+							"type": "integer",
+							"minimum": -100000000,
+							"maximum": 100000000
+						}
+					}
+				},
+				"after1": {
+					"type": "array",
+					"maxItems": 5,
+					"items": {
+						"type": "array",
+						"maxItems": 9,
+						"items": {
+							"type": "integer",
+							"minimum": -100000000,
+							"maximum": 100000000
+						}
+					}
+				},
+				"after2": {
+					"type": "array",
+					"maxItems": 5,
+					"items": {
+						"type": "array",
+						"maxItems": 9,
+						"items": {
+							"type": "integer",
+							"minimum": -100000000,
+							"maximum": 100000000
+						}
+					}
+				},
+				"after3": {
+					"type": "array",
+					"maxItems": 5,
+					"items": {
+						"type": "array",
+						"maxItems": 9,
+						"items": {
+							"type": "integer",
+							"minimum": -100000000,
+							"maximum": 100000000
+						}
+					}
+				},
+				"crowd1": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "integer",
+						"minimum": -100000000,
+						"maximum": 100000000
+					}
+				},
+				"crowd2": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "integer",
+						"minimum": -100000000,
+						"maximum": 100000000
+					}
+				},
+				"crowd3": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "integer",
+						"minimum": -100000000,
+						"maximum": 100000000
+					}
+				},
+				"share0": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "integer",
+						"minimum": -100000000,
+						"maximum": 100000000
+					}
+				},
+				"share1": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "integer",
+						"minimum": -100000000,
+						"maximum": 100000000
+					}
+				},
+				"share2": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "integer",
+						"minimum": -100000000,
+						"maximum": 100000000
+					}
+				},
+				"share2Pollinated": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "integer",
+						"minimum": -100000000,
+						"maximum": 100000000
+					}
+				},
+				"bestShare2": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "integer",
+						"minimum": -100000000,
+						"maximum": 100000000
+					}
+				},
+				"values": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "integer",
+						"minimum": -100000000,
+						"maximum": 100000000
+					}
+				},
+				"picks": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "integer",
+						"minimum": -100000000,
+						"maximum": 100000000
+					}
+				},
+				"code": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 8
+				},
+				"action": {
+					"$ref": "#/$defs/FlightAction"
+				}
+			}
+		},
+		"initialContext": {
+			"near": [
+				[
+					1,
+					1,
+					1,
+					1,
+					1,
+					0,
+					1,
+					0,
+					0
+				],
+				[
+					1,
+					1,
+					1,
+					1,
+					1,
+					1,
+					0,
+					1,
+					0
+				],
+				[
+					1,
+					1,
+					1,
+					0,
+					1,
+					1,
+					0,
+					0,
+					1
+				],
+				[
+					1,
+					1,
+					0,
+					1,
+					1,
+					1,
+					1,
+					1,
+					0
+				],
+				[
+					1,
+					1,
+					1,
+					1,
+					1,
+					1,
+					1,
+					1,
+					1
+				],
+				[
+					0,
+					1,
+					1,
+					1,
+					1,
+					1,
+					0,
+					1,
+					1
+				],
+				[
+					1,
+					0,
+					0,
+					1,
+					1,
+					0,
+					1,
+					1,
+					1
+				],
+				[
+					0,
+					1,
+					0,
+					1,
+					1,
+					1,
+					1,
+					1,
+					1
+				],
+				[
+					0,
+					0,
+					1,
+					0,
+					1,
+					1,
+					1,
+					1,
+					1
+				]
+			],
+			"options": [],
+			"nectar0": [
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0
+			],
+			"nectar1": [
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0
+			],
+			"nectar2": [
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0
+			],
+			"flights0": [],
+			"flights1": [],
+			"flights2": [],
+			"after1": [],
+			"after2": [],
+			"after3": [],
+			"crowd1": [
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0
+			],
+			"crowd2": [
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0
+			],
+			"crowd3": [
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0
+			],
+			"share0": [
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0
+			],
+			"share1": [
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0
+			],
+			"share2": [
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0
+			],
+			"share2Pollinated": [
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0
+			],
+			"bestShare2": [
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0
+			],
+			"values": [],
+			"picks": [],
+			"code": 0,
+			"action": {
+				"flower": 0
+			}
+		},
+		"states": {
+			"start": {
+				"type": "transient",
+				"assigns": [
+					{
+						"path": "context.options",
+						"value": "[0, 1, 2, 3, 4, 5, 6, 7, 8].filter(f, context.near[info.at[actorIndex]][f] == 1)"
+					},
+					{
+						"path": "context.nectar0",
+						"value": "[0, 1, 2, 3, 4, 5, 6, 7, 8].map(g, ((info.scene + 0 < 12 && (((info.scene + 0) + info.phase[g]) % 4 < 2)) ? [3, 5, 7][info.size[g] - 1] : 0))"
+					},
+					{
+						"path": "context.nectar1",
+						"value": "[0, 1, 2, 3, 4, 5, 6, 7, 8].map(g, ((info.scene + 1 < 12 && (((info.scene + 1) + info.phase[g]) % 4 < 2)) ? [3, 5, 7][(info.size[g] + (info.ripening[g] == 1 && info.size[g] < 3 ? 1 : 0)) - 1] : 0))"
+					},
+					{
+						"path": "context.nectar2",
+						"value": "[0, 1, 2, 3, 4, 5, 6, 7, 8].map(g, ((info.scene + 2 < 12 && (((info.scene + 2) + info.phase[g]) % 4 < 2)) ? [3, 5, 7][(info.size[g] + (info.ripening[g] == 1 && info.size[g] < 3 ? 1 : 0)) - 1] : 0))"
+					},
+					{
+						"path": "context.flights0",
+						"value": "[0, 1, 2, 3, 4, 5, 6, 7, 8].map(f, cel.bind(best, cel.bind(vs, [0, 1, 2, 3, 4, 5, 6, 7, 8].filter(h, context.near[f][h] == 1).map(h, context.nectar0[h]), vs.filter(v, vs.all(w, v >= w))[0]), cel.bind(ties, size([0, 1, 2, 3, 4, 5, 6, 7, 8].filter(h, context.near[f][h] == 1).filter(h, context.nectar0[h] == best)), cel.bind(spread, size([0, 1, 2, 3, 4, 5, 6, 7, 8].filter(h, context.near[f][h] == 1)), [0, 1, 2, 3, 4, 5, 6, 7, 8].map(g, context.near[f][g] == 1 ? (context.nectar0[g] == best ? 750 / ties : 0) + 250 / spread : 0)))))"
+					},
+					{
+						"path": "context.flights1",
+						"value": "[0, 1, 2, 3, 4, 5, 6, 7, 8].map(f, cel.bind(best, cel.bind(vs, [0, 1, 2, 3, 4, 5, 6, 7, 8].filter(h, context.near[f][h] == 1).map(h, context.nectar1[h]), vs.filter(v, vs.all(w, v >= w))[0]), cel.bind(ties, size([0, 1, 2, 3, 4, 5, 6, 7, 8].filter(h, context.near[f][h] == 1).filter(h, context.nectar1[h] == best)), cel.bind(spread, size([0, 1, 2, 3, 4, 5, 6, 7, 8].filter(h, context.near[f][h] == 1)), [0, 1, 2, 3, 4, 5, 6, 7, 8].map(g, context.near[f][g] == 1 ? (context.nectar1[g] == best ? 750 / ties : 0) + 250 / spread : 0)))))"
+					},
+					{
+						"path": "context.flights2",
+						"value": "[0, 1, 2, 3, 4, 5, 6, 7, 8].map(f, cel.bind(best, cel.bind(vs, [0, 1, 2, 3, 4, 5, 6, 7, 8].filter(h, context.near[f][h] == 1).map(h, context.nectar2[h]), vs.filter(v, vs.all(w, v >= w))[0]), cel.bind(ties, size([0, 1, 2, 3, 4, 5, 6, 7, 8].filter(h, context.near[f][h] == 1).filter(h, context.nectar2[h] == best)), cel.bind(spread, size([0, 1, 2, 3, 4, 5, 6, 7, 8].filter(h, context.near[f][h] == 1)), [0, 1, 2, 3, 4, 5, 6, 7, 8].map(g, context.near[f][g] == 1 ? (context.nectar2[g] == best ? 750 / ties : 0) + 250 / spread : 0)))))"
+					},
+					{
+						"path": "context.after1",
+						"value": "actors.map(r, r == actorIndex ? [0, 1, 2, 3, 4, 5, 6, 7, 8].map(g, 0) : context.flights0[info.at[r]])"
+					},
+					{
+						"path": "context.after2",
+						"value": "context.after1.map(row, [0, 1, 2, 3, 4, 5, 6, 7, 8].map(g, sum([0, 1, 2, 3, 4, 5, 6, 7, 8].map(f, row[f] * context.flights1[f][g] / 1000))))"
+					},
+					{
+						"path": "context.after3",
+						"value": "context.after2.map(row, [0, 1, 2, 3, 4, 5, 6, 7, 8].map(g, sum([0, 1, 2, 3, 4, 5, 6, 7, 8].map(f, row[f] * context.flights2[f][g] / 1000))))"
+					},
+					{
+						"path": "context.crowd1",
+						"value": "[0, 1, 2, 3, 4, 5, 6, 7, 8].map(g, sum(context.after1.map(row, row[g])))"
+					},
+					{
+						"path": "context.crowd2",
+						"value": "[0, 1, 2, 3, 4, 5, 6, 7, 8].map(g, sum(context.after2.map(row, row[g])))"
+					},
+					{
+						"path": "context.crowd3",
+						"value": "[0, 1, 2, 3, 4, 5, 6, 7, 8].map(g, sum(context.after3.map(row, row[g])))"
+					},
+					{
+						"path": "context.share0",
+						"value": "[0, 1, 2, 3, 4, 5, 6, 7, 8].map(g, ((info.scene + 0 < 12 && (((info.scene + 0) + info.phase[g]) % 4 < 2)) ? [3, 5, 7][info.size[g] - 1] : 0) * 1000000 / (1000 + context.crowd1[g]))"
+					},
+					{
+						"path": "context.share1",
+						"value": "[0, 1, 2, 3, 4, 5, 6, 7, 8].map(g, ((info.scene + 1 < 12 && (((info.scene + 1) + info.phase[g]) % 4 < 2)) ? [3, 5, 7][(info.size[g] + (info.ripening[g] == 1 && info.size[g] < 3 ? 1 : 0)) - 1] : 0) * 1000000 / (1000 + context.crowd2[g]))"
+					},
+					{
+						"path": "context.share2",
+						"value": "[0, 1, 2, 3, 4, 5, 6, 7, 8].map(g, ((info.scene + 2 < 12 && (((info.scene + 2) + info.phase[g]) % 4 < 2)) ? [3, 5, 7][(info.size[g] + (info.ripening[g] == 1 && info.size[g] < 3 ? 1 : 0)) - 1] : 0) * 1000000 / (1000 + context.crowd3[g]))"
+					},
+					{
+						"path": "context.share2Pollinated",
+						"value": "[0, 1, 2, 3, 4, 5, 6, 7, 8].map(g, ((info.scene + 2 < 12 && (((info.scene + 2) + info.phase[g]) % 4 < 2)) ? [3, 5, 7][((info.size[g] + (info.ripening[g] == 1 && info.size[g] < 3 ? 1 : 0)) < 3 ? (info.size[g] + (info.ripening[g] == 1 && info.size[g] < 3 ? 1 : 0)) + 1 : 3) - 1] : 0) * 1000000 / (1000 + context.crowd3[g]))"
+					},
+					{
+						"path": "context.bestShare2",
+						"value": "[0, 1, 2, 3, 4, 5, 6, 7, 8].map(d, cel.bind(vs, [0, 1, 2, 3, 4, 5, 6, 7, 8].filter(e, context.near[d][e] == 1).map(e, context.share2[e]), vs.filter(v, vs.all(w, v >= w))[0]))"
+					},
+					{
+						"path": "context.values",
+						"value": "context.options.map(c, context.share0[c] + (size(actors) > 1 ? sum(actors.map(r, r == actorIndex ? 0 : cel.bind(a, context.after1[r][c], a * (context.nectar0[c] * 1000000 / (1000 + context.crowd1[c] - a) - context.nectar0[c] * 1000000 / (2000 + context.crowd1[c] - a)) / 1000))) / (size(actors) - 1) : 0) + cel.bind(vs, [0, 1, 2, 3, 4, 5, 6, 7, 8].filter(d, context.near[c][d] == 1).map(d, context.share1[d] + (context.near[d][c] == 1 && context.share2Pollinated[c] > context.bestShare2[d] ? context.share2Pollinated[c] : context.bestShare2[d])), vs.filter(v, vs.all(w, v >= w))[0]))"
+					},
+					{
+						"path": "context.picks",
+						"value": "cel.bind(top, cel.bind(vs, context.values, vs.filter(v, vs.all(w, v >= w))[0]), [0, 1, 2, 3, 4, 5, 6, 7, 8].filter(i, i < size(context.options) && context.values[i] == top).map(i, context.options[i]))"
+					},
+					{
+						"path": "context.code",
+						"value": "context.picks[random(0, size(context.picks) - 1)]"
+					}
+				],
+				"next": [
+					{
+						"target": "done"
+					}
+				]
+			},
+			"done": {
+				"type": "final",
+				"assigns": [
+					{
+						"path": "context.action.flower",
+						"value": "context.code"
+					}
+				],
+				"action": "context.action"
+			}
+		}
+	}
+}

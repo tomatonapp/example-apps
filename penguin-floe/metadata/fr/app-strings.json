@@ -1,0 +1,43 @@
+{
+	"stage": {
+		"label": "La banquise",
+		"after": "La banquise. {caption}",
+		"orbit": "Faites glisser pour regarder autour de la banquise, faites défiler pour vous approcher."
+	},
+	"sides": ["nord", "est", "sud", "ouest"],
+	"caption": {
+		"start": "Deux colonies glissent sur la banquise pour pêcher, huit manchots chacune.",
+		"shot": "{actor} fait glisser un manchot depuis le côté {side}, ligne {line}.",
+		"fault": "{actor} fait glisser un manchot depuis le côté {side}, ligne {line}, mais le passage est bloqué : le manchot tombe à la mer, −1 point.",
+		"bumpedOne": "Il pousse un manchot plus loin.",
+		"bumped": "Il pousse {count} manchots plus loin.",
+		"fish": "Poissons sous les manchots arrêtés : {fish}.",
+		"score": "{one} {oneScore} – {otherScore} {other}",
+		"wins": "{actor} a le meilleur score, {high} à {low} !",
+		"draw": "Égalité, {score} chacun."
+	},
+	"panel": {
+		"score": "Score",
+		"penguins": "Manchots restants",
+		"penguinsOf": "{left} sur {count}",
+		"faults": "Fautes",
+		"headStart": "Glisse en second. Poissons au départ : {fish}.",
+		"next": "Glisse ensuite",
+		"result": "Résultat",
+		"inTheAudience": "Parmi les spectateurs",
+		"you": "Vous"
+	},
+	"actors": {
+		"unnamed": "Acteur {number}",
+		"numbered": "{name} ({number})",
+		"nobody": "personne",
+		"and": "{one} et {other}"
+	},
+	"ux": {
+		"ask": "Choisissez une flèche allumée pour faire glisser un manchot depuis ce côté.",
+		"sending": "Le manchot glisse…",
+		"lane": "Glisser depuis le côté {side}, ligne {line}",
+		"closed": "Côté {side}, ligne {line} : bloquée",
+		"preview": "Le manchot s'arrête rangée {row}, colonne {column}. Poissons : vous {mine}, l'autre acteur {theirs}."
+	}
+}

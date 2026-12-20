@@ -1,0 +1,9 @@
+{
+	"app": "Clover Hour",
+	"agents": [
+		"Drone",
+		"Forager",
+		"Planner",
+		"Oracle"
+	]
+}

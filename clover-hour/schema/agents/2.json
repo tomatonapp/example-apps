@@ -1,0 +1,240 @@
+{
+	"schemaVersion": 1,
+	"mainFunction": {
+		"contextSchema": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": [
+				"near",
+				"options",
+				"next",
+				"values",
+				"picks",
+				"code",
+				"action"
+			],
+			"properties": {
+				"near": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "array",
+						"maxItems": 9,
+						"items": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 1
+						}
+					}
+				},
+				"options": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "integer",
+						"minimum": -100000000,
+						"maximum": 100000000
+					}
+				},
+				"next": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "integer",
+						"minimum": -100000000,
+						"maximum": 100000000
+					}
+				},
+				"values": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "integer",
+						"minimum": -100000000,
+						"maximum": 100000000
+					}
+				},
+				"picks": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "integer",
+						"minimum": -100000000,
+						"maximum": 100000000
+					}
+				},
+				"code": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 8
+				},
+				"action": {
+					"$ref": "#/$defs/FlightAction"
+				}
+			}
+		},
+		"initialContext": {
+			"near": [
+				[
+					1,
+					1,
+					1,
+					1,
+					1,
+					0,
+					1,
+					0,
+					0
+				],
+				[
+					1,
+					1,
+					1,
+					1,
+					1,
+					1,
+					0,
+					1,
+					0
+				],
+				[
+					1,
+					1,
+					1,
+					0,
+					1,
+					1,
+					0,
+					0,
+					1
+				],
+				[
+					1,
+					1,
+					0,
+					1,
+					1,
+					1,
+					1,
+					1,
+					0
+				],
+				[
+					1,
+					1,
+					1,
+					1,
+					1,
+					1,
+					1,
+					1,
+					1
+				],
+				[
+					0,
+					1,
+					1,
+					1,
+					1,
+					1,
+					0,
+					1,
+					1
+				],
+				[
+					1,
+					0,
+					0,
+					1,
+					1,
+					0,
+					1,
+					1,
+					1
+				],
+				[
+					0,
+					1,
+					0,
+					1,
+					1,
+					1,
+					1,
+					1,
+					1
+				],
+				[
+					0,
+					0,
+					1,
+					0,
+					1,
+					1,
+					1,
+					1,
+					1
+				]
+			],
+			"options": [],
+			"next": [
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0
+			],
+			"values": [],
+			"picks": [],
+			"code": 0,
+			"action": {
+				"flower": 0
+			}
+		},
+		"states": {
+			"start": {
+				"type": "transient",
+				"assigns": [
+					{
+						"path": "context.options",
+						"value": "[0, 1, 2, 3, 4, 5, 6, 7, 8].filter(f, context.near[info.at[actorIndex]][f] == 1)"
+					},
+					{
+						"path": "context.next",
+						"value": "[0, 1, 2, 3, 4, 5, 6, 7, 8].map(g, ((info.scene + 1 < 12 && (((info.scene + 1) + info.phase[g]) % 4 < 2)) ? [3, 5, 7][(info.size[g] + (info.ripening[g] == 1 && info.size[g] < 3 ? 1 : 0)) - 1] : 0))"
+					},
+					{
+						"path": "context.values",
+						"value": "context.options.map(c, 3 * ((info.scene + 0 < 12 && (((info.scene + 0) + info.phase[c]) % 4 < 2)) ? [3, 5, 7][info.size[c] - 1] : 0) + 3 * cel.bind(vs, [0, 1, 2, 3, 4, 5, 6, 7, 8].filter(g, context.near[c][g] == 1).map(g, context.next[g]), vs.filter(v, vs.all(w, v >= w))[0]) + 2 * (info.size[c] < 3 && info.ripening[c] == 0 ? 1 : 0))"
+					},
+					{
+						"path": "context.picks",
+						"value": "cel.bind(top, cel.bind(vs, context.values, vs.filter(v, vs.all(w, v >= w))[0]), [0, 1, 2, 3, 4, 5, 6, 7, 8].filter(i, i < size(context.options) && context.values[i] == top).map(i, context.options[i]))"
+					},
+					{
+						"path": "context.code",
+						"value": "context.picks[random(0, size(context.picks) - 1)]"
+					}
+				],
+				"next": [
+					{
+						"target": "done"
+					}
+				]
+			},
+			"done": {
+				"type": "final",
+				"assigns": [
+					{
+						"path": "context.action.flower",
+						"value": "context.code"
+					}
+				],
+				"action": "context.action"
+			}
+		}
+	}
+}

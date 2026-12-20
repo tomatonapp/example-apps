@@ -1,0 +1,699 @@
+{
+	"schemaVersion": 1,
+	"actors": {
+		"min": 1,
+		"max": 5
+	},
+	"$defs": {
+		"FlightAction": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": [
+				"flower"
+			],
+			"properties": {
+				"flower": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 8
+				}
+			}
+		}
+	},
+	"actionSchema": {
+		"$ref": "#/$defs/FlightAction"
+	},
+	"initialAction": {
+		"flower": 0
+	},
+	"initFunction": {
+		"states": {
+			"start": {
+				"type": "transient",
+				"assigns": [
+					{
+						"path": "context.phase",
+						"value": "shuffle([0, 1, 2, 3, 0, 1, 2, 3, 0])"
+					},
+					{
+						"path": "context.size",
+						"value": "shuffle([1, 1, 1, 1, 1, 1, 2, 2, 2])"
+					},
+					{
+						"path": "context.order",
+						"value": "shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8])"
+					},
+					{
+						"path": "context.at",
+						"value": "actors.map(p, context.order[p])"
+					},
+					{
+						"path": "context.tried",
+						"value": "context.at"
+					},
+					{
+						"path": "context.chosen",
+						"value": "actors.map(p, -1)"
+					},
+					{
+						"path": "context.tooFar",
+						"value": "actors.map(p, 0)"
+					},
+					{
+						"path": "context.gain",
+						"value": "actors.map(p, 0)"
+					},
+					{
+						"path": "context.carried",
+						"value": "actors.map(p, 0)"
+					},
+					{
+						"path": "context.rank",
+						"value": "actors"
+					}
+				],
+				"next": [
+					{
+						"target": "dealt"
+					}
+				]
+			},
+			"dealt": {
+				"type": "final"
+			}
+		}
+	},
+	"mainFunction": {
+		"contextSchema": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": [
+				"scene",
+				"phase",
+				"size",
+				"ripening",
+				"at",
+				"tried",
+				"tooFar",
+				"gain",
+				"carried",
+				"chosen",
+				"rank",
+				"order",
+				"near"
+			],
+			"properties": {
+				"scene": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 12
+				},
+				"phase": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 3
+					}
+				},
+				"size": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "integer",
+						"minimum": 1,
+						"maximum": 3
+					}
+				},
+				"ripening": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 1
+					}
+				},
+				"at": {
+					"type": "array",
+					"maxItems": 5,
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 8
+					}
+				},
+				"tried": {
+					"type": "array",
+					"maxItems": 5,
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 8
+					}
+				},
+				"tooFar": {
+					"type": "array",
+					"maxItems": 5,
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 1
+					}
+				},
+				"gain": {
+					"type": "array",
+					"maxItems": 5,
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 7
+					}
+				},
+				"carried": {
+					"type": "array",
+					"maxItems": 5,
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 84
+					}
+				},
+				"chosen": {
+					"type": "array",
+					"maxItems": 5,
+					"items": {
+						"type": "integer",
+						"minimum": -1,
+						"maximum": 8
+					}
+				},
+				"rank": {
+					"type": "array",
+					"maxItems": 5,
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 4
+					}
+				},
+				"order": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 8
+					}
+				},
+				"near": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "array",
+						"maxItems": 9,
+						"items": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 1
+						}
+					}
+				}
+			}
+		},
+		"initialContext": {
+			"scene": 0,
+			"phase": [
+				0,
+				1,
+				2,
+				3,
+				0,
+				1,
+				2,
+				3,
+				0
+			],
+			"size": [
+				1,
+				1,
+				1,
+				1,
+				1,
+				1,
+				2,
+				2,
+				2
+			],
+			"ripening": [
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0
+			],
+			"at": [
+				0
+			],
+			"tried": [
+				0
+			],
+			"tooFar": [
+				0
+			],
+			"gain": [
+				0
+			],
+			"carried": [
+				0
+			],
+			"chosen": [
+				-1
+			],
+			"rank": [
+				0
+			],
+			"order": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8
+			],
+			"near": [
+				[
+					1,
+					1,
+					1,
+					1,
+					1,
+					0,
+					1,
+					0,
+					0
+				],
+				[
+					1,
+					1,
+					1,
+					1,
+					1,
+					1,
+					0,
+					1,
+					0
+				],
+				[
+					1,
+					1,
+					1,
+					0,
+					1,
+					1,
+					0,
+					0,
+					1
+				],
+				[
+					1,
+					1,
+					0,
+					1,
+					1,
+					1,
+					1,
+					1,
+					0
+				],
+				[
+					1,
+					1,
+					1,
+					1,
+					1,
+					1,
+					1,
+					1,
+					1
+				],
+				[
+					0,
+					1,
+					1,
+					1,
+					1,
+					1,
+					0,
+					1,
+					1
+				],
+				[
+					1,
+					0,
+					0,
+					1,
+					1,
+					0,
+					1,
+					1,
+					1
+				],
+				[
+					0,
+					1,
+					0,
+					1,
+					1,
+					1,
+					1,
+					1,
+					1
+				],
+				[
+					0,
+					0,
+					1,
+					0,
+					1,
+					1,
+					1,
+					1,
+					1
+				]
+			]
+		},
+		"states": {
+			"start": {
+				"type": "wait",
+				"activeActors": "actors.filter(p, context.chosen[p] < 0)",
+				"assigns": [
+					{
+						"path": "context.chosen[actorIndex]",
+						"value": "action.flower"
+					}
+				],
+				"next": [
+					{
+						"guard": "context.chosen.all(c, c >= 0)",
+						"target": "fly"
+					},
+					{
+						"target": "start"
+					}
+				]
+			},
+			"fly": {
+				"type": "transient",
+				"assigns": [
+					{
+						"path": "context.tried",
+						"value": "context.chosen"
+					},
+					{
+						"path": "context.tooFar",
+						"value": "actors.map(p, context.near[context.at[p]][context.chosen[p]] == 1 ? 0 : 1)"
+					},
+					{
+						"path": "context.at",
+						"value": "actors.map(p, context.tooFar[p] == 0 ? context.chosen[p] : context.at[p])"
+					},
+					{
+						"path": "context.gain",
+						"value": "actors.map(p, 0)"
+					},
+					{
+						"path": "context.chosen",
+						"value": "actors.map(p, -1)"
+					}
+				],
+				"next": [
+					{
+						"target": "share"
+					}
+				],
+				"showView": "true"
+			},
+			"share": {
+				"type": "transient",
+				"assigns": [
+					{
+						"path": "context.rank",
+						"value": "shuffle(actors)"
+					},
+					{
+						"path": "context.gain",
+						"value": "actors.map(p, cel.bind(nectar, (((context.scene + context.phase[context.at[p]]) % 4 < 2) ? [3, 5, 7][context.size[context.at[p]] - 1] : 0), cel.bind(visitors, size(actors.filter(q, context.at[q] == context.at[p])), nectar / visitors + (size(actors.filter(q, context.at[q] == context.at[p] && context.rank[q] < context.rank[p])) < nectar % visitors ? 1 : 0))))"
+					},
+					{
+						"path": "context.carried",
+						"value": "actors.map(p, context.carried[p] + context.gain[p])"
+					},
+					{
+						"path": "context.size",
+						"value": "[0, 1, 2, 3, 4, 5, 6, 7, 8].map(f, context.size[f] + (context.ripening[f] == 1 && context.size[f] < 3 ? 1 : 0))"
+					},
+					{
+						"path": "context.ripening",
+						"value": "[0, 1, 2, 3, 4, 5, 6, 7, 8].map(f, context.size[f] < 3 && actors.exists(p, context.at[p] == f) ? 1 : 0)"
+					},
+					{
+						"path": "context.scene",
+						"value": "context.scene + 1"
+					}
+				],
+				"next": [
+					{
+						"guard": "context.scene >= 12",
+						"target": "over"
+					},
+					{
+						"target": "start"
+					}
+				]
+			},
+			"over": {
+				"type": "final"
+			}
+		},
+		"viewSchema": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": [
+				"scene",
+				"phase",
+				"size",
+				"ripening",
+				"at",
+				"tried",
+				"tooFar",
+				"gain",
+				"carried"
+			],
+			"properties": {
+				"scene": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 12
+				},
+				"phase": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 3
+					}
+				},
+				"size": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "integer",
+						"minimum": 1,
+						"maximum": 3
+					}
+				},
+				"ripening": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 1
+					}
+				},
+				"at": {
+					"type": "array",
+					"maxItems": 5,
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 8
+					}
+				},
+				"tried": {
+					"type": "array",
+					"maxItems": 5,
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 8
+					}
+				},
+				"tooFar": {
+					"type": "array",
+					"maxItems": 5,
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 1
+					}
+				},
+				"gain": {
+					"type": "array",
+					"maxItems": 5,
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 7
+					}
+				},
+				"carried": {
+					"type": "array",
+					"maxItems": 5,
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 84
+					}
+				}
+			}
+		},
+		"view": {
+			"scene": "context.scene",
+			"phase": "context.phase",
+			"size": "context.size",
+			"ripening": "context.ripening",
+			"at": "context.at",
+			"tried": "context.tried",
+			"tooFar": "context.tooFar",
+			"gain": "context.gain",
+			"carried": "context.carried"
+		},
+		"infoSchema": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": [
+				"scene",
+				"phase",
+				"size",
+				"ripening",
+				"at",
+				"tried",
+				"tooFar",
+				"gain",
+				"carried"
+			],
+			"properties": {
+				"scene": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 12
+				},
+				"phase": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 3
+					}
+				},
+				"size": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "integer",
+						"minimum": 1,
+						"maximum": 3
+					}
+				},
+				"ripening": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 1
+					}
+				},
+				"at": {
+					"type": "array",
+					"maxItems": 5,
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 8
+					}
+				},
+				"tried": {
+					"type": "array",
+					"maxItems": 5,
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 8
+					}
+				},
+				"tooFar": {
+					"type": "array",
+					"maxItems": 5,
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 1
+					}
+				},
+				"gain": {
+					"type": "array",
+					"maxItems": 5,
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 7
+					}
+				},
+				"carried": {
+					"type": "array",
+					"maxItems": 5,
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 84
+					}
+				}
+			}
+		},
+		"info": {
+			"scene": "context.scene",
+			"phase": "context.phase",
+			"size": "context.size",
+			"ripening": "context.ripening",
+			"at": "context.at",
+			"tried": "context.tried",
+			"tooFar": "context.tooFar",
+			"gain": "context.gain",
+			"carried": "context.carried"
+		},
+		"result": "context.carried"
+	}
+}

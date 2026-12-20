@@ -1,0 +1,185 @@
+{
+	"schemaVersion": 1,
+	"mainFunction": {
+		"contextSchema": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": [
+				"near",
+				"options",
+				"code",
+				"action"
+			],
+			"properties": {
+				"near": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "array",
+						"maxItems": 9,
+						"items": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 1
+						}
+					}
+				},
+				"options": {
+					"type": "array",
+					"maxItems": 9,
+					"items": {
+						"type": "integer",
+						"minimum": -100000000,
+						"maximum": 100000000
+					}
+				},
+				"code": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 8
+				},
+				"action": {
+					"$ref": "#/$defs/FlightAction"
+				}
+			}
+		},
+		"initialContext": {
+			"near": [
+				[
+					1,
+					1,
+					1,
+					1,
+					1,
+					0,
+					1,
+					0,
+					0
+				],
+				[
+					1,
+					1,
+					1,
+					1,
+					1,
+					1,
+					0,
+					1,
+					0
+				],
+				[
+					1,
+					1,
+					1,
+					0,
+					1,
+					1,
+					0,
+					0,
+					1
+				],
+				[
+					1,
+					1,
+					0,
+					1,
+					1,
+					1,
+					1,
+					1,
+					0
+				],
+				[
+					1,
+					1,
+					1,
+					1,
+					1,
+					1,
+					1,
+					1,
+					1
+				],
+				[
+					0,
+					1,
+					1,
+					1,
+					1,
+					1,
+					0,
+					1,
+					1
+				],
+				[
+					1,
+					0,
+					0,
+					1,
+					1,
+					0,
+					1,
+					1,
+					1
+				],
+				[
+					0,
+					1,
+					0,
+					1,
+					1,
+					1,
+					1,
+					1,
+					1
+				],
+				[
+					0,
+					0,
+					1,
+					0,
+					1,
+					1,
+					1,
+					1,
+					1
+				]
+			],
+			"options": [],
+			"code": 0,
+			"action": {
+				"flower": 0
+			}
+		},
+		"states": {
+			"start": {
+				"type": "transient",
+				"assigns": [
+					{
+						"path": "context.options",
+						"value": "[0, 1, 2, 3, 4, 5, 6, 7, 8].filter(f, context.near[info.at[actorIndex]][f] == 1)"
+					},
+					{
+						"path": "context.code",
+						"value": "context.options[random(0, size(context.options) - 1)]"
+					}
+				],
+				"next": [
+					{
+						"target": "done"
+					}
+				]
+			},
+			"done": {
+				"type": "final",
+				"assigns": [
+					{
+						"path": "context.action.flower",
+						"value": "context.code"
+					}
+				],
+				"action": "context.action"
+			}
+		}
+	}
+}

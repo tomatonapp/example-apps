@@ -1,0 +1,43 @@
+{
+	"stage": {
+		"label": "Die Scholle",
+		"after": "Die Scholle. {caption}",
+		"orbit": "Ziehen Sie, um sich auf der Scholle umzusehen, und scrollen Sie, um näher heranzugehen."
+	},
+	"sides": ["Norden", "Osten", "Süden", "Westen"],
+	"caption": {
+		"start": "Zwei Kolonien rutschen auf die Scholle, um Fische zu fangen, je acht Pinguine.",
+		"shot": "{actor} lässt einen Pinguin von {side} hereinrutschen, Bahn {line}.",
+		"fault": "{actor} lässt einen Pinguin von {side} hereinrutschen, Bahn {line}, aber der Weg ist versperrt: Der Pinguin fällt ins Meer, −1 Punkt.",
+		"bumpedOne": "Er stößt einen Pinguin weiter.",
+		"bumped": "Er stößt {count} Pinguine weiter.",
+		"fish": "Fische unter den Pinguinen, die anhalten: {fish}.",
+		"score": "{one} {oneScore} – {otherScore} {other}",
+		"wins": "{actor} hat die höchste Punktzahl, {high} zu {low}!",
+		"draw": "Gleiche Punktzahl, je {score}."
+	},
+	"panel": {
+		"score": "Punktzahl",
+		"penguins": "Übrige Pinguine",
+		"penguinsOf": "{left} von {count}",
+		"faults": "Fehler",
+		"headStart": "Rutscht an zweiter Stelle. Fische zu Beginn: {fish}.",
+		"next": "Rutscht als Nächstes",
+		"result": "Ergebnis",
+		"inTheAudience": "Im Publikum",
+		"you": "Sie"
+	},
+	"actors": {
+		"unnamed": "Akteur {number}",
+		"numbered": "{name} ({number})",
+		"nobody": "niemand",
+		"and": "{one} und {other}"
+	},
+	"ux": {
+		"ask": "Wählen Sie einen leuchtenden Pfeil, um von dieser Seite einen Pinguin hereinrutschen zu lassen.",
+		"sending": "Der Pinguin rutscht…",
+		"lane": "Von {side} hereinrutschen, Bahn {line}",
+		"closed": "Von {side}, Bahn {line}: versperrt",
+		"preview": "Der Pinguin hält in Reihe {row}, Spalte {column}. Fische: Sie {mine}, der andere Akteur {theirs}."
+	}
+}

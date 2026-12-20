@@ -1,0 +1,59 @@
+{
+	"stage": {
+		"label": "Die Wiese",
+		"after": "Die Wiese. {caption}"
+	},
+	"flowers": [
+		"Blume im Nordwesten",
+		"Blume im Norden",
+		"Blume im Nordosten",
+		"Blume im Westen",
+		"Blume in der Mitte",
+		"Blume im Osten",
+		"Blume im Südwesten",
+		"Blume im Süden",
+		"Blume im Südosten"
+	],
+	"caption": {
+		"start": "Neun Blumen öffnen und schließen sich nacheinander, und jeder kann ihren Plan lesen. In jeder Szene wählt jede Biene eine Blume, zu der sie fliegt.",
+		"afterScenes": "Nach {scene} von {count} Szenen.",
+		"standing": "{actor}: {nectar}",
+		"flight": "Die Bienen fliegen los.",
+		"flightTo": "{actor} fliegt zur {flower}.",
+		"flightStays": "{actor} bleibt bei der {flower}.",
+		"flightTooFar": "{actor} will zur {flower}, aber sie ist zu weit weg, und die Biene bleibt, wo sie ist.",
+		"share": "Der Nektar wird geteilt.",
+		"gained": "{actor} bekommt {gain}.",
+		"gainedNothing": "Keine Biene findet Nektar.",
+		"grew": "{count} Blumen blühen größer auf.",
+		"growOne": "Eine Blume blüht größer auf.",
+		"solo": "{actor} bringt {high} Nektar nach Hause.",
+		"most": "{actor} bringt den meisten Nektar nach Hause, {high} zu {low}!",
+		"draw": "Gleichstand zwischen {actors}: je {high} Nektar."
+	},
+	"panel": {
+		"scene": "Szene {scene} von {count}",
+		"nectar": "Gesammelter Nektar",
+		"result": "Ergebnis",
+		"you": "Du",
+		"inTheAudience": "Du bist im Publikum",
+		"legend": "Offene Blumen geben Nektar. Jeder Punkt zeigt eine kommende Szene: gefüllt, wenn die Blume offen ist. Eine besuchte Blume wird bestäubt und blüht nach der nächsten Szene größer auf.",
+		"open": "offen",
+		"closed": "geschlossen",
+		"size": "Größe {size}"
+	},
+	"actors": {
+		"unnamed": "Akteur {number}",
+		"numbered": "{name} ({number})",
+		"nobody": "niemand"
+	},
+	"ux": {
+		"ask": "Wähle die Blume, zu der deine Biene fliegt.",
+		"sending": "Wird gesendet…",
+		"chosen": "Du hast die {flower} gewählt. Wähle eine andere, um zu wechseln.",
+		"waiting": "Warte auf {actors}…",
+		"flower": "Zur {flower} fliegen: {state}, {size}",
+		"stay": "Bei der {flower} bleiben: {state}, {size}",
+		"tooFar": "Die {flower} ist für deine Biene zu weit weg"
+	}
+}

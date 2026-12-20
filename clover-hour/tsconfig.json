@@ -1,0 +1,21 @@
+{
+	// Type-checks this app's own code: the builders in schema-src, the frame in fe/view (React, .tsx) and the tests.
+	// "npm run tomaton-apps:typecheck" runs it, with every other tsconfig.json under tomaton-apps/ and example-apps/.
+	"compilerOptions": {
+		"target": "es2022",
+		"lib": ["es2022", "dom", "dom.iterable"],
+		"jsx": "react-jsx",
+		"types": ["node"],
+		"module": "esnext",
+		"moduleResolution": "bundler",
+		"customConditions": ["tomatonapp-sources"],
+		"verbatimModuleSyntax": true,
+		"allowImportingTsExtensions": true,
+		"resolveJsonModule": true,
+		"strict": true,
+		"noUncheckedIndexedAccess": true,
+		"noEmit": true,
+		"skipLibCheck": true
+	},
+	"include": ["schema-src", "metadata-src", "fe", "test"]
+}

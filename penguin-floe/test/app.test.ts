@@ -13,7 +13,6 @@ import { buildApp, builtAppInWords, messageOfBuildFailure } from '@tomatonapp/to
 import { readAppDirectory } from '@tomatonapp/tomaton-app/directory';
 import { Effect } from 'effect';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { ACTOR_COUNT } from '../schema-src/board.ts';
 import { AGENTS } from '../schema-src/agents/index.ts';
 
 const appFolder = fileURLToPath(new URL('..', import.meta.url));
@@ -33,14 +32,23 @@ const filesUnder = (folder: string): ReadonlyArray<string> =>
 
 const manifest = jsonOnDisk('manifest.json');
 
+/** Every locale directory the manifest names, each once, the default first. */
+const LOCALE_DIRECTORIES: ReadonlyArray<string> = [...new Set(Object.values<string>(manifest.localeDirectories))];
+
 describe('the manifest', () => {
-	it('is the first version of an app, with two locale directories, English for American and British English, the default, and Japanese', () => {
-		expect(manifest).toEqual({ schemaVersion: 1, agentCount: 4, localeDirectories: { 'en-US': 'en', 'en-GB': 'en', 'ja-JP': 'ja' }, defaultLocaleDirectory: 'en' });
+	it("is the first version of an app, in the site's six locales: English for American and British English, the default, Japanese, French, German and Indonesian", () => {
+		expect(manifest).toEqual({
+			schemaVersion: 1,
+			agentCount: 4,
+			localeDirectories: { 'en-US': 'en', 'en-GB': 'en', 'ja-JP': 'ja', 'fr-FR': 'fr', 'de-DE': 'de', 'id-ID': 'id' },
+			defaultLocaleDirectory: 'en',
+		});
+		expect(LOCALE_DIRECTORIES).toEqual(['en', 'ja', 'fr', 'de', 'id']);
 	});
 
-	it('counts the agents there are: the default agent, and three that follow a strategy, as an app has at least', () => {
+	it('counts the agents there are: the default agent, and three that follow a strategy', () => {
 		expect(manifest.agentCount).toBe(AGENTS.length);
-		expect(manifest.agentCount).toBe(1 + Math.max(3, ACTOR_COUNT));
+		expect(manifest.agentCount).toBe(1 + 3);
 	});
 });
 
@@ -58,18 +66,27 @@ describe('the display strings of the default locale directory', () => {
 		expect(strings).toEqual({ app: 'Penguin Floe', agents: ['Waddle', 'Gulp', 'Guard', 'Emperor'] });
 	});
 
-	it('are said in Japanese too, with as many names', () => {
-		expect(jsonOnDisk('metadata/ja/display-strings.json')).toEqual({ app: 'ペンギン流氷', agents: ['ヨチヨチ', 'パクリ', 'マモリ', 'コウテイ'] });
+	it('are said in every other locale directory too, with as many names', () => {
+		expect(Object.fromEntries(LOCALE_DIRECTORIES.map((directory) => [directory, jsonOnDisk(`metadata/${directory}/display-strings.json`)]))).toEqual({
+			en: strings,
+			ja: { app: 'ペンギン流氷', agents: ['ヨチヨチ', 'パクリ', 'マモリ', 'コウテイ'] },
+			fr: { app: 'Banquise des manchots', agents: ['Dandine', 'Goulu', 'Garde', 'Empereur'] },
+			de: { app: 'Pinguinscholle', agents: ['Watschel', 'Happs', 'Wache', 'Kaiser'] },
+			id: { app: 'Lempeng Es Penguin', agents: ['Goyang', 'Lahap', 'Penjaga', 'Kaisar'] },
+		});
 	});
 });
 
-/** The keys of every text of `value`, as paths, in order: the shape of the app strings. */
+/** The places for values a text holds, `{name}`, each once, in order. */
+const placesOf = (text: string): string => [...new Set(text.match(/\{[A-Za-z]+\}/gu) ?? [])].sort().join(' ');
+
+/** The keys of every text of `value`, as paths, each with the places for values of its text, in order: the shape of the app strings. */
 const shapeOf = (value: unknown, path = ''): ReadonlyArray<string> =>
-	typeof value === 'object' && value !== null ? Object.entries(value).flatMap(([key, inner]) => shapeOf(inner, `${path}/${key}`)) : [path];
+	typeof value === 'object' && value !== null ? Object.entries(value).flatMap(([key, inner]) => shapeOf(inner, `${path}/${key}`)) : [`${path} ${placesOf(String(value))}`];
 
 describe('the app strings', () => {
-	it('have the same shape in Japanese as in English, every text of one a text of the other', () => {
-		expect(shapeOf(jsonOnDisk('metadata/ja/app-strings.json'))).toEqual(shapeOf(jsonOnDisk('metadata/en/app-strings.json')));
+	it.each(LOCALE_DIRECTORIES.slice(1))('have the same shape in %s as in English, every text of one a text of the other, with the same places for values', (directory) => {
+		expect(shapeOf(jsonOnDisk(`metadata/${directory}/app-strings.json`))).toEqual(shapeOf(jsonOnDisk('metadata/en/app-strings.json')));
 	});
 });
 
@@ -117,9 +134,18 @@ describe('the build of npm run tomaton-apps:build, given the folder of penguin-f
 			'metadata/agent-icons/2.png',
 			'metadata/agent-icons/3.png',
 			'metadata/app-icon.png',
+			'metadata/de/app-strings.json',
+			'metadata/de/description.md',
+			'metadata/de/display-strings.json',
 			'metadata/en/app-strings.json',
 			'metadata/en/description.md',
 			'metadata/en/display-strings.json',
+			'metadata/fr/app-strings.json',
+			'metadata/fr/description.md',
+			'metadata/fr/display-strings.json',
+			'metadata/id/app-strings.json',
+			'metadata/id/description.md',
+			'metadata/id/display-strings.json',
 			'metadata/images/bump.png',
 			'metadata/images/fault.png',
 			'metadata/images/floe.png',
@@ -148,9 +174,10 @@ describe('the build of npm run tomaton-apps:build, given the folder of penguin-f
 		expect(read.manifest).toEqual(manifest);
 		expect(read.agents).toHaveLength(AGENTS.length);
 		expect(read.directories.get('en')?.displayStrings.agents).toEqual(['Waddle', 'Gulp', 'Guard', 'Emperor']);
-		expect([...read.directories.keys()].sort()).toEqual(['en', 'ja']);
-		expect(read.directories.get('ja')?.description).toBe(onDisk('metadata/ja/description.md'));
-		expect(read.directories.get('en')?.description).toBe(onDisk('metadata/en/description.md'));
+		expect([...read.directories.keys()].sort()).toEqual([...LOCALE_DIRECTORIES].sort());
+		for (const directory of LOCALE_DIRECTORIES) {
+			expect(read.directories.get(directory)?.description, directory).toBe(onDisk(`metadata/${directory}/description.md`));
+		}
 	});
 
 	it('holds the frontend built, with its sounds inside', () => {

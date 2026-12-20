@@ -4,7 +4,8 @@ Tomaton apps to read and to run, each in a folder named as its app id. An app he
 
 | Folder | App |
 |---|---|
-| `penguin-floe/` | Penguin Floe, for two actors: penguins slide onto an ice floe after fish. Its frontend is drawn with three.js, its words are in English and Japanese, and it has four agents. |
+| `penguin-floe/` | Penguin Floe, for two actors: penguins slide onto an ice floe after fish. One actor is active at a time, and sends the scene's one action. Its frontend is drawn with three.js, its words are in the six locales of the site (American and British English, Japanese, French, German and Indonesian), and it has four agents. |
+| `clover-hour/` | Clover Hour, for one to five actors: a bee for each actor flies to the flowers of a meadow after nectar. Every actor sends an action in every scene, without seeing what the others send, and the frontend marks what a person sent and says whom the scene still waits for. Its frontend is drawn in SVG, with its sounds made as they are played, its words are in the six locales of the site, and it has four agents. |
 
 Changes from outside are not taken.
 

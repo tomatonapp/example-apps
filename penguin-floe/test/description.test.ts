@@ -1,6 +1,6 @@
 /**
  * The rules for the audience or an actor, `metadata/<locale
- * directory>/description.md`, in English and in Japanese, read into the tree
+ * directory>/description.md`, in each locale directory, read into the tree
  * react-markdown draws the devkit's room page and the site's app page from
  * (`descriptionTreeOf` of `@tomatonapp/devkit/description`): they say the tomaton's
  * own numbers, explain the rules and nothing else, and show the same
@@ -14,6 +14,23 @@ import { BLOCK_COUNT, EDGE, MOST_FISH, PENGUINS_EACH, SECOND_ACTOR_FISH, SHOT_CO
 
 const fileOf = (path: string): URL => new URL(`../${path}`, import.meta.url);
 const descriptionOf = (directory: string): string => readFileSync(fileOf(`metadata/${directory}/description.md`), 'utf8');
+
+/** Every locale directory the manifest names, each once, the default first. */
+const LOCALE_DIRECTORIES: ReadonlyArray<string> = [...new Set(Object.values<string>(JSON.parse(readFileSync(fileOf('manifest.json'), 'utf8')).localeDirectories))];
+
+/**
+ * The words that would speak of the agents, the frontend or its sounds, in
+ * each locale directory's language: a word of one language is found inside
+ * the words of another ("UX" ends "deux"), so a Latin-letter word is matched
+ * whole, between two characters that are not letters.
+ */
+const WORDS_NOT_OF_THE_RULES: Readonly<Record<string, RegExp>> = {
+	en: /(?<!\p{L})(?:agents?|frontend|sounds?|ux)(?!\p{L})/iu,
+	ja: /エージェント|フロントエンド|効果音|サウンド|UX/iu,
+	fr: /(?<!\p{L})(?:agents?|interface|sons|sonores?|ux)(?!\p{L})/iu,
+	de: /(?<!\p{L})(?:agent(?:en)?|oberfläche|kl[aä]nge?|geräusche?|ux)(?!\p{L})/iu,
+	id: /(?<!\p{L})(?:agen|antarmuka|suara|bunyi|ux)(?!\p{L})/iu,
+};
 
 /** A line that shows a picture, as an app's checks read one: what it shows in words, and the picture's name. */
 const PICTURE_LINE = /^!\[([^\]]+)\]\(images\/([a-z0-9-]+)\.png\)$/u;
@@ -43,7 +60,7 @@ const DRAWINGS = readdirSync(fileOf('metadata-src/images/'))
 	.map((file) => file.replace('.svg', ''))
 	.sort();
 
-describe.each(['en', 'ja'])('the description of %s', (directory) => {
+describe.each(LOCALE_DIRECTORIES)('the description of %s', (directory) => {
 	const description = descriptionOf(directory);
 
 	it('reads as Markdown: headings, paragraphs and lists, with a picture on a line of its own', () => {
@@ -64,7 +81,8 @@ describe.each(['en', 'ja'])('the description of %s', (directory) => {
 	});
 
 	it('explains the rules and nothing else: no word of the agents, the frame or its sounds', () => {
-		expect(description).not.toMatch(/\bagent|frontend|sound|UX\b/iu);
+		expect(WORDS_NOT_OF_THE_RULES[directory]).toBeDefined();
+		expect(description).not.toMatch(WORDS_NOT_OF_THE_RULES[directory] ?? /$^/u);
 	});
 
 	it('shows every drawing of metadata-src/images once, in the same order as the English', () => {
