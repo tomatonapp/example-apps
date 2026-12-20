@@ -1,0 +1,43 @@
+{
+	"stage": {
+		"label": "流氷",
+		"after": "流氷。{caption}",
+		"orbit": "ドラッグで流氷を見回し、スクロールで近づきます。"
+	},
+	"sides": ["北", "東", "南", "西"],
+	"caption": {
+		"start": "二つの群れが魚を求めて流氷にすべり込みます。ペンギンはそれぞれ8羽。",
+		"shot": "{actor}が{side}から{line}列目にペンギンをすべらせます。",
+		"fault": "{actor}が{side}から{line}列目にすべらせましたが、入口がふさがっています。ペンギンは海に落ち、−1点。",
+		"bumpedOne": "ペンギンを1羽押し出します。",
+		"bumped": "ペンギンを{count}羽押し出します。",
+		"fish": "止まった先の魚は{fish}匹。",
+		"score": "{one} {oneScore} – {otherScore} {other}",
+		"wins": "{actor}の勝ち、{high}対{low}!",
+		"draw": "引き分け、{score}対{score}。"
+	},
+	"panel": {
+		"score": "得点",
+		"penguins": "残りのペンギン",
+		"penguinsOf": "{count}羽中{left}羽",
+		"faults": "反則",
+		"headStart": "後攻なので魚{fish}匹から始めます。",
+		"next": "次の番",
+		"result": "結果",
+		"inTheAudience": "観客席",
+		"you": "あなた"
+	},
+	"actors": {
+		"unnamed": "アクター{number}",
+		"numbered": "{name}({number})",
+		"nobody": "だれもいない",
+		"and": "{one}と{other}"
+	},
+	"ux": {
+		"ask": "光っている矢印を選ぶと、その側からペンギンをすべらせます。",
+		"sending": "すべらせています…",
+		"lane": "{side}から{line}列目にすべらせる",
+		"closed": "{side}から{line}列目:ふさがっています",
+		"preview": "{row}行{column}列で止まります。魚はあなた{mine}匹、相手{theirs}匹になります。"
+	}
+}

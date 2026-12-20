@@ -1,0 +1,43 @@
+{
+	"stage": {
+		"label": "The floe",
+		"after": "The floe. {caption}",
+		"orbit": "Drag to look round the floe, scroll to come closer."
+	},
+	"sides": ["north", "east", "south", "west"],
+	"caption": {
+		"start": "Two colonies slide onto the floe after fish, eight penguins each.",
+		"shot": "{actor} slides a penguin in from the {side}, line {line}.",
+		"fault": "{actor} slides in from the {side}, line {line}, but the way is blocked: the penguin falls in the sea, −1 point.",
+		"bumpedOne": "It bumps a penguin on.",
+		"bumped": "It bumps {count} penguins on.",
+		"fish": "Penguins land on {fish} fish.",
+		"score": "{one} {oneScore} – {otherScore} {other}",
+		"wins": "{actor} wins, {high} to {low}!",
+		"draw": "A draw, {score} each."
+	},
+	"panel": {
+		"score": "Score",
+		"penguins": "Penguins left",
+		"penguinsOf": "{left} of {count}",
+		"faults": "Faults",
+		"headStart": "Starts with {fish} fish, sliding second.",
+		"next": "Slides next",
+		"result": "Result",
+		"inTheAudience": "In the audience",
+		"you": "You"
+	},
+	"actors": {
+		"unnamed": "Actor {number}",
+		"numbered": "{name} ({number})",
+		"nobody": "nobody",
+		"and": "{one} and {other}"
+	},
+	"ux": {
+		"ask": "Pick a lit arrow to slide a penguin in from that side.",
+		"sending": "Sliding…",
+		"lane": "Slide in from the {side}, line {line}",
+		"closed": "From the {side}, line {line}: blocked",
+		"preview": "It stops at row {row}, column {column}: you would have {mine} fish, your rival {theirs}."
+	}
+}

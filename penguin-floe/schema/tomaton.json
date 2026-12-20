@@ -1,0 +1,819 @@
+{
+	"schemaVersion": 1,
+	"actors": {
+		"min": 2,
+		"max": 2
+	},
+	"$defs": {
+		"ShotAction": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": [
+				"side",
+				"line"
+			],
+			"properties": {
+				"side": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 3
+				},
+				"line": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 5
+				}
+			}
+		}
+	},
+	"actionSchema": {
+		"$ref": "#/$defs/ShotAction"
+	},
+	"initialAction": {
+		"side": 0,
+		"line": 0
+	},
+	"initFunction": {
+		"states": {
+			"start": {
+				"type": "transient",
+				"assigns": [
+					{
+						"path": "context.order",
+						"value": "shuffle(context.inner)"
+					},
+					{
+						"path": "context.values",
+						"value": "shuffle(context.values)"
+					},
+					{
+						"path": "context.board",
+						"value": "context.cells.map(c, [0, 1, 2, 3].exists(i, context.order[i] == c) ? 2 : -1)"
+					},
+					{
+						"path": "context.fish",
+						"value": "context.cells.map(c, cel.bind(k, [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].filter(i, context.order[i] == c), size(k) > 0 ? context.values[k[0] - 4] : 0))"
+					}
+				],
+				"next": [
+					{
+						"target": "dealt"
+					}
+				]
+			},
+			"dealt": {
+				"type": "final"
+			}
+		}
+	},
+	"mainFunction": {
+		"contextSchema": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": [
+				"board",
+				"fish",
+				"shots",
+				"faults",
+				"allowed",
+				"lastSide",
+				"lastLine",
+				"lastActor",
+				"order",
+				"values",
+				"inner",
+				"cells",
+				"lanes"
+			],
+			"properties": {
+				"board": {
+					"type": "array",
+					"maxItems": 36,
+					"items": {
+						"type": "integer",
+						"minimum": -1,
+						"maximum": 2
+					}
+				},
+				"fish": {
+					"type": "array",
+					"maxItems": 36,
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 3
+					}
+				},
+				"shots": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 16
+				},
+				"faults": {
+					"type": "array",
+					"maxItems": 2,
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 8
+					}
+				},
+				"allowed": {
+					"type": "boolean"
+				},
+				"lastSide": {
+					"type": "integer",
+					"minimum": -1,
+					"maximum": 3
+				},
+				"lastLine": {
+					"type": "integer",
+					"minimum": -1,
+					"maximum": 5
+				},
+				"lastActor": {
+					"type": "integer",
+					"minimum": -1,
+					"maximum": 1
+				},
+				"order": {
+					"type": "array",
+					"maxItems": 16,
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 35
+					}
+				},
+				"values": {
+					"type": "array",
+					"maxItems": 12,
+					"items": {
+						"type": "integer",
+						"minimum": 1,
+						"maximum": 3
+					}
+				},
+				"inner": {
+					"type": "array",
+					"maxItems": 16,
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 35
+					}
+				},
+				"cells": {
+					"type": "array",
+					"maxItems": 36,
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 35
+					}
+				},
+				"lanes": {
+					"type": "array",
+					"maxItems": 24,
+					"items": {
+						"type": "array",
+						"maxItems": 6,
+						"items": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 35
+						}
+					}
+				}
+			}
+		},
+		"initialContext": {
+			"board": [
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1
+			],
+			"fish": [
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0
+			],
+			"shots": 0,
+			"faults": [
+				0,
+				0
+			],
+			"allowed": true,
+			"lastSide": -1,
+			"lastLine": -1,
+			"lastActor": -1,
+			"order": [
+				7,
+				8,
+				9,
+				10,
+				13,
+				14,
+				15,
+				16,
+				19,
+				20,
+				21,
+				22,
+				25,
+				26,
+				27,
+				28
+			],
+			"values": [
+				1,
+				1,
+				1,
+				1,
+				2,
+				2,
+				2,
+				2,
+				3,
+				3,
+				3,
+				3
+			],
+			"inner": [
+				7,
+				8,
+				9,
+				10,
+				13,
+				14,
+				15,
+				16,
+				19,
+				20,
+				21,
+				22,
+				25,
+				26,
+				27,
+				28
+			],
+			"cells": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12,
+				13,
+				14,
+				15,
+				16,
+				17,
+				18,
+				19,
+				20,
+				21,
+				22,
+				23,
+				24,
+				25,
+				26,
+				27,
+				28,
+				29,
+				30,
+				31,
+				32,
+				33,
+				34,
+				35
+			],
+			"lanes": [
+				[
+					0,
+					6,
+					12,
+					18,
+					24,
+					30
+				],
+				[
+					1,
+					7,
+					13,
+					19,
+					25,
+					31
+				],
+				[
+					2,
+					8,
+					14,
+					20,
+					26,
+					32
+				],
+				[
+					3,
+					9,
+					15,
+					21,
+					27,
+					33
+				],
+				[
+					4,
+					10,
+					16,
+					22,
+					28,
+					34
+				],
+				[
+					5,
+					11,
+					17,
+					23,
+					29,
+					35
+				],
+				[
+					5,
+					4,
+					3,
+					2,
+					1,
+					0
+				],
+				[
+					11,
+					10,
+					9,
+					8,
+					7,
+					6
+				],
+				[
+					17,
+					16,
+					15,
+					14,
+					13,
+					12
+				],
+				[
+					23,
+					22,
+					21,
+					20,
+					19,
+					18
+				],
+				[
+					29,
+					28,
+					27,
+					26,
+					25,
+					24
+				],
+				[
+					35,
+					34,
+					33,
+					32,
+					31,
+					30
+				],
+				[
+					30,
+					24,
+					18,
+					12,
+					6,
+					0
+				],
+				[
+					31,
+					25,
+					19,
+					13,
+					7,
+					1
+				],
+				[
+					32,
+					26,
+					20,
+					14,
+					8,
+					2
+				],
+				[
+					33,
+					27,
+					21,
+					15,
+					9,
+					3
+				],
+				[
+					34,
+					28,
+					22,
+					16,
+					10,
+					4
+				],
+				[
+					35,
+					29,
+					23,
+					17,
+					11,
+					5
+				],
+				[
+					0,
+					1,
+					2,
+					3,
+					4,
+					5
+				],
+				[
+					6,
+					7,
+					8,
+					9,
+					10,
+					11
+				],
+				[
+					12,
+					13,
+					14,
+					15,
+					16,
+					17
+				],
+				[
+					18,
+					19,
+					20,
+					21,
+					22,
+					23
+				],
+				[
+					24,
+					25,
+					26,
+					27,
+					28,
+					29
+				],
+				[
+					30,
+					31,
+					32,
+					33,
+					34,
+					35
+				]
+			]
+		},
+		"states": {
+			"start": {
+				"type": "wait",
+				"activeActors": "[context.shots % 2]",
+				"assigns": [
+					{
+						"path": "context.allowed",
+						"value": "context.board[context.lanes[(action.side) * 6 + (action.line)][0]] == -1"
+					},
+					{
+						"path": "context.board",
+						"value": "context.allowed ? cel.bind(n_s, (action.side) * 6 + (action.line), cel.bind(a_s, cel.bind(l_s, context.lanes[n_s].map(c, context.board[c]), cel.bind(o_s, [0, 1, 2, 3, 4, 5].filter(i_s, l_s[i_s] != -1) + [6], cel.bind(m_s, size([0, 1, 2, 3, 4, 5].filter(k_s, k_s < size(o_s) - 1 && [0, 1, 2, 3, 4, 5].all(i_s, i_s > k_s || (l_s[o_s[i_s]] != 2 && o_s[i_s + 1] > o_s[i_s] + 1)))), [0, 1, 2, 3, 4, 5].map(i_s, i_s == o_s[0] - 1 ? actorIndex : cel.bind(f_s, [0, 1, 2, 3, 4, 5].filter(k_s, k_s < m_s && o_s[k_s + 1] - 1 == i_s), size(f_s) > 0 ? l_s[o_s[f_s[0]]] : ([0, 1, 2, 3, 4, 5].exists(k_s, k_s < m_s && o_s[k_s] == i_s) ? -1 : l_s[i_s])))))), context.cells.map(c, cel.bind(q_s, [0, 1, 2, 3, 4, 5].filter(j_s, context.lanes[n_s][j_s] == c), size(q_s) > 0 ? a_s[q_s[0]] : context.board[c])))) : context.board"
+					},
+					{
+						"path": "context.faults[actorIndex]",
+						"value": "context.faults[actorIndex] + (context.allowed ? 0 : 1)"
+					},
+					{
+						"path": "context.shots",
+						"value": "context.shots + 1"
+					},
+					{
+						"path": "context.lastSide",
+						"value": "action.side"
+					},
+					{
+						"path": "context.lastLine",
+						"value": "action.line"
+					},
+					{
+						"path": "context.lastActor",
+						"value": "actorIndex"
+					}
+				],
+				"next": [
+					{
+						"guard": "context.shots >= 16",
+						"target": "over"
+					},
+					{
+						"target": "start"
+					}
+				]
+			},
+			"over": {
+				"type": "final"
+			}
+		},
+		"viewSchema": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": [
+				"board",
+				"fish",
+				"shots",
+				"turn",
+				"left",
+				"score",
+				"faults",
+				"lastSide",
+				"lastLine",
+				"lastActor",
+				"fault"
+			],
+			"properties": {
+				"board": {
+					"type": "array",
+					"maxItems": 36,
+					"items": {
+						"type": "integer",
+						"minimum": -1,
+						"maximum": 2
+					}
+				},
+				"fish": {
+					"type": "array",
+					"maxItems": 36,
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 3
+					}
+				},
+				"shots": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 16
+				},
+				"turn": {
+					"type": "integer",
+					"minimum": -1,
+					"maximum": 1
+				},
+				"left": {
+					"type": "array",
+					"maxItems": 2,
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 8
+					}
+				},
+				"score": {
+					"type": "array",
+					"maxItems": 2,
+					"items": {
+						"type": "integer",
+						"minimum": -8,
+						"maximum": 21
+					}
+				},
+				"faults": {
+					"type": "array",
+					"maxItems": 2,
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 8
+					}
+				},
+				"lastSide": {
+					"type": "integer",
+					"minimum": -1,
+					"maximum": 3
+				},
+				"lastLine": {
+					"type": "integer",
+					"minimum": -1,
+					"maximum": 5
+				},
+				"lastActor": {
+					"type": "integer",
+					"minimum": -1,
+					"maximum": 1
+				},
+				"fault": {
+					"type": "boolean"
+				}
+			}
+		},
+		"view": {
+			"board": "context.board",
+			"fish": "context.fish",
+			"shots": "context.shots",
+			"turn": "context.shots >= 16 ? -1 : context.shots % 2",
+			"left": "[0, 1].map(p, 8 - (context.shots + 1 - p) / 2)",
+			"score": "[0, 1].map(p, sum(context.cells.filter(c, context.board[c] == p).map(c, context.fish[c])) + (p == 1 ? 1 : 0) - context.faults[p])",
+			"faults": "context.faults",
+			"lastSide": "context.lastSide",
+			"lastLine": "context.lastLine",
+			"lastActor": "context.lastActor",
+			"fault": "!context.allowed"
+		},
+		"infoSchema": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": [
+				"board",
+				"fish",
+				"shots",
+				"turn",
+				"left",
+				"score",
+				"faults",
+				"lastSide",
+				"lastLine",
+				"lastActor",
+				"fault"
+			],
+			"properties": {
+				"board": {
+					"type": "array",
+					"maxItems": 36,
+					"items": {
+						"type": "integer",
+						"minimum": -1,
+						"maximum": 2
+					}
+				},
+				"fish": {
+					"type": "array",
+					"maxItems": 36,
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 3
+					}
+				},
+				"shots": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 16
+				},
+				"turn": {
+					"type": "integer",
+					"minimum": -1,
+					"maximum": 1
+				},
+				"left": {
+					"type": "array",
+					"maxItems": 2,
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 8
+					}
+				},
+				"score": {
+					"type": "array",
+					"maxItems": 2,
+					"items": {
+						"type": "integer",
+						"minimum": -8,
+						"maximum": 21
+					}
+				},
+				"faults": {
+					"type": "array",
+					"maxItems": 2,
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 8
+					}
+				},
+				"lastSide": {
+					"type": "integer",
+					"minimum": -1,
+					"maximum": 3
+				},
+				"lastLine": {
+					"type": "integer",
+					"minimum": -1,
+					"maximum": 5
+				},
+				"lastActor": {
+					"type": "integer",
+					"minimum": -1,
+					"maximum": 1
+				},
+				"fault": {
+					"type": "boolean"
+				}
+			}
+		},
+		"info": {
+			"board": "context.board",
+			"fish": "context.fish",
+			"shots": "context.shots",
+			"turn": "context.shots >= 16 ? -1 : context.shots % 2",
+			"left": "[0, 1].map(p, 8 - (context.shots + 1 - p) / 2)",
+			"score": "[0, 1].map(p, sum(context.cells.filter(c, context.board[c] == p).map(c, context.fish[c])) + (p == 1 ? 1 : 0) - context.faults[p])",
+			"faults": "context.faults",
+			"lastSide": "context.lastSide",
+			"lastLine": "context.lastLine",
+			"lastActor": "context.lastActor",
+			"fault": "!context.allowed"
+		},
+		"result": "actors.map(p, sum(context.cells.filter(c, context.board[c] == p).map(c, context.fish[c])) + (p == 1 ? 1 : 0) - context.faults[p])"
+	}
+}

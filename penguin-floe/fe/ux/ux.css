@@ -1,0 +1,150 @@
+/*
+ * The look of the UX under the stage: what is asked, and the map of the
+ * floe, 6 × 6 cells with its blocks, fish and penguins, ringed by an arrow
+ * at each end of every line, the ones the rules allow lit; on a narrow page
+ * the map as wide as the frame allows.
+ */
+.choices {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 14px;
+	padding: 8px 10px;
+	border-radius: 10px;
+	background: var(--surface);
+	border: 1px solid var(--accent);
+}
+
+.choices-ask {
+	flex: 1 1 180px;
+	margin: 0;
+	min-height: 1.35em;
+	font-weight: 600;
+	color: var(--ink);
+}
+
+.choices-map {
+	--cell: 24px;
+	display: grid;
+	grid-template-columns: repeat(8, var(--cell));
+	grid-template-rows: repeat(8, var(--cell));
+	gap: 2px;
+	padding: 4px;
+	border-radius: 8px;
+	background: #1d4f73;
+}
+
+.map-side {
+	display: grid;
+	gap: 2px;
+}
+
+.map-side[data-side='0'] {
+	grid-column: 2 / 8;
+	grid-row: 1;
+	grid-template-columns: repeat(6, var(--cell));
+}
+
+.map-side[data-side='1'] {
+	grid-column: 8;
+	grid-row: 2 / 8;
+	grid-template-rows: repeat(6, var(--cell));
+}
+
+.map-side[data-side='2'] {
+	grid-column: 2 / 8;
+	grid-row: 8;
+	grid-template-columns: repeat(6, var(--cell));
+}
+
+.map-side[data-side='3'] {
+	grid-column: 1;
+	grid-row: 2 / 8;
+	grid-template-rows: repeat(6, var(--cell));
+}
+
+.map-floe {
+	grid-column: 2 / 8;
+	grid-row: 2 / 8;
+	display: grid;
+	grid-template-columns: repeat(6, var(--cell));
+	grid-template-rows: repeat(6, var(--cell));
+	gap: 2px;
+}
+
+.choice-lane {
+	display: grid;
+	place-items: center;
+	padding: 0;
+	border: none;
+	border-radius: 5px;
+	font: 800 14px/1 system-ui, sans-serif;
+	background: transparent;
+	color: rgba(255, 255, 255, 0.25);
+	cursor: default;
+}
+
+.choice-lane:not(:disabled) {
+	background: #fff0a8;
+	color: #1d2230;
+	cursor: pointer;
+}
+
+.choice-lane:not(:disabled):hover,
+.choice-lane[data-pointed='true'] {
+	background: #ffffff;
+	box-shadow: inset 0 0 0 2px #e0b83a;
+}
+
+.map-cell {
+	display: grid;
+	place-items: center;
+	border-radius: 4px;
+	background: #f2f8fc;
+	font: 800 12px/1 system-ui, sans-serif;
+	color: #f28c38;
+}
+
+.map-cell[data-kind='fish'] {
+	background: #0f3550;
+}
+
+.map-cell[data-kind='block'] {
+	background: #8fd3f0;
+	box-shadow: inset 0 0 0 2px #5fb6dc;
+}
+
+.map-cell[data-kind='penguin'] {
+	background: #1d2230;
+	color: #ffffff;
+	box-shadow: inset 0 0 0 3px #e4573d;
+}
+
+.map-cell[data-holder='1'] {
+	box-shadow: inset 0 0 0 3px #7b5cd6;
+}
+
+.choices[data-sending='true'] .choice-lane {
+	opacity: 0.6;
+}
+
+/*
+ * On a narrow page the map is as wide as the frame allows, so that an arrow
+ * is big enough for a finger: an eighth of the frame's width less the 64
+ * pixels round the map (the frame's, the bar's and the map's padding, the
+ * borders and the gaps), from 24 to 44 pixels.
+ */
+@media (max-width: 640px) {
+	.choices-map {
+		--cell: clamp(24px, calc((100vw - 64px) / 8), 44px);
+		margin-inline: auto;
+	}
+
+	.choice-lane {
+		font-size: calc(var(--cell) * 0.55);
+	}
+
+	.map-cell {
+		font-size: calc(var(--cell) * 0.45);
+	}
+}

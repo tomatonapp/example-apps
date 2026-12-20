@@ -1,0 +1,325 @@
+/*
+ * The look of Penguin Floe's frame: a light page the blue of polar ice,
+ * the caption over the stage, the stage filling what room there is, and
+ * the panel beside it, with a card for each colony in its colour. On a
+ * narrow page every part has its whole height, one under another, the
+ * stage a height of its own and the two cards side by side, and the frame
+ * scrolls. It stays light in either colour scheme. System fonts only: the
+ * frame may load none.
+ */
+:root {
+	color-scheme: light;
+	--page: #eef5fa;
+	--page-edge: #d3e4ef;
+	--surface: rgba(252, 254, 255, 0.95);
+	--text: #1d2230;
+	--ink: #1d2230;
+	--muted: #5a6577;
+	--line: #bcd2e2;
+	--accent: #1d5f8a;
+	--accent-wash: rgba(29, 95, 138, 0.1);
+	--fault: #c0392b;
+	--focus: #1d5f8a;
+	--panel-width: 250px;
+}
+
+html,
+body,
+#frame {
+	height: 100%;
+}
+
+body {
+	margin: 0;
+	overflow: hidden;
+	background: radial-gradient(ellipse at 50% 20%, var(--page), var(--page-edge));
+	color: var(--text);
+	font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Hiragino Sans', 'Noto Sans JP', 'Helvetica Neue', Arial, sans-serif;
+	line-height: 1.35;
+}
+
+:focus-visible {
+	outline: 3px solid var(--focus);
+	outline-offset: 2px;
+}
+
+.waiting {
+	height: 100%;
+}
+
+/* The stage on the left and the panel on the right; on a narrow page the panel under the stage, each row as high as what it holds, and the frame scrolls. */
+.layout {
+	box-sizing: border-box;
+	height: 100%;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) var(--panel-width);
+	gap: 10px;
+	padding: 10px;
+}
+
+@media (max-width: 640px) {
+	.layout {
+		grid-template-columns: 1fr;
+		grid-template-rows: max-content max-content;
+		overflow-y: auto;
+	}
+}
+
+.stage {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	gap: 6px;
+}
+
+.caption {
+	min-height: 3.6em;
+	padding: 6px 12px;
+	border-radius: 10px;
+	background: var(--surface);
+	border: 1px solid var(--line);
+}
+
+.caption p {
+	margin: 0;
+	transition: opacity 0.25s;
+}
+
+.caption-text[data-seen='false'],
+.caption-detail[data-seen='false'] {
+	opacity: 0.35;
+}
+
+.caption-detail {
+	color: var(--accent);
+	font-weight: 600;
+}
+
+.stage-box {
+	position: relative;
+	flex: 1;
+	min-height: 220px;
+	border-radius: 12px;
+	overflow: hidden;
+	border: 1px solid var(--line);
+	background: #bcd6e8;
+}
+
+/* On a narrow page the stage has a height of its own, from the frame's width and height, not what is left over, so that what it draws runs over nothing. */
+@media (max-width: 640px) {
+	.stage-box {
+		flex: none;
+		height: min(78vw, 55vh);
+	}
+}
+
+/* A finger turns the view; on a narrow page, which scrolls, a swipe up or down scrolls it instead, and one to the side turns the view. */
+.stage-canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+	touch-action: none;
+}
+
+@media (max-width: 640px) {
+	.stage-canvas {
+		touch-action: pan-y;
+	}
+}
+
+.orbit-hint {
+	margin: 0;
+	font-size: 0.78rem;
+	color: var(--muted);
+	text-align: center;
+}
+
+.panel {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 12px;
+	border-radius: 12px;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	overflow-y: auto;
+}
+
+/* On a narrow page the two cards side by side, so that there is less to scroll, and the result and the audience's line across both. */
+@media (max-width: 640px) {
+	.panel {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 8px;
+		padding: 8px;
+	}
+
+	.panel > :not(.colony) {
+		grid-column: 1 / -1;
+	}
+
+	.actor-name,
+	.tally-label {
+		flex-wrap: wrap;
+		column-gap: 6px;
+	}
+}
+
+.colony {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 8px 10px;
+	border-radius: 10px;
+	border: 2px solid var(--colony);
+	background: color-mix(in srgb, var(--colony) 7%, white);
+}
+
+.colony[data-next='true'] {
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--colony) 30%, transparent);
+}
+
+.colony p {
+	margin: 0;
+}
+
+.actor {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	grid-template-rows: auto auto;
+	column-gap: 10px;
+	align-items: center;
+}
+
+.actor p {
+	margin: 0;
+}
+
+.actor-icon {
+	grid-row: span 2;
+	border-radius: 50%;
+	background: #ffffff;
+}
+
+.actor-name {
+	display: flex;
+	gap: 6px;
+	align-items: baseline;
+	font-weight: 700;
+	min-width: 0;
+}
+
+.actor-name-text {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.actor-you {
+	padding: 0 6px;
+	border-radius: 999px;
+	background: var(--accent-wash);
+	color: var(--accent);
+	font-size: 0.75rem;
+}
+
+.actor-score {
+	display: flex;
+	gap: 8px;
+	align-items: baseline;
+}
+
+.actor-score-label {
+	color: var(--muted);
+	font-size: 0.85rem;
+}
+
+.actor-score strong {
+	font-size: 1.6rem;
+	line-height: 1;
+}
+
+.tally-label {
+	display: flex;
+	justify-content: space-between;
+	font-weight: 600;
+	font-size: 0.9rem;
+}
+
+.tally-words {
+	color: var(--muted);
+	font-weight: 500;
+}
+
+.pips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.pip {
+	width: 14px;
+	height: 16px;
+	border-radius: 50% 50% 45% 45%;
+	border: 2px solid var(--line);
+	background: transparent;
+}
+
+.pip[data-filled='true'] {
+	background: #1d2230;
+	border-color: var(--colony);
+}
+
+.note {
+	color: var(--muted);
+	font-size: 0.8rem;
+}
+
+.next {
+	align-self: flex-start;
+	padding: 1px 8px;
+	border-radius: 999px;
+	background: var(--colony);
+	color: #ffffff;
+	font-size: 0.8rem;
+	font-weight: 700;
+}
+
+.count {
+	display: flex;
+	justify-content: space-between;
+	margin: 0;
+	padding: 4px 2px;
+	border-top: 1px solid var(--line);
+	font-size: 0.9rem;
+}
+
+.count[data-count='faults'][data-value]:not([data-value='0']) strong {
+	color: var(--fault);
+}
+
+.result {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	margin: 0;
+	padding: 8px 10px;
+	border-radius: 10px;
+	background: var(--accent-wash);
+	color: var(--accent);
+	font-weight: 700;
+}
+
+.result strong {
+	font-size: 1.4rem;
+}
+
+.in-the-audience {
+	margin: 0;
+	color: var(--muted);
+	font-size: 0.85rem;
+	text-align: center;
+}

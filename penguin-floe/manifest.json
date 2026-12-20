@@ -1,0 +1,6 @@
+{
+	"schemaVersion": 1,
+	"agentCount": 4,
+	"localeDirectories": { "en-US": "en", "en-GB": "en", "ja-JP": "ja" },
+	"defaultLocaleDirectory": "en"
+}
